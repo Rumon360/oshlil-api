@@ -1,0 +1,9 @@
+name = "oshlil-api"
+main = "src/index.ts"
+compatibility_date = "2025-04-11"
+
+[vars]
+UPSTASH_VECTOR_REST_URL = "https://glowing-robin-41702-eu1-vector.upstash.io"
+
+# UPSTASH_VECTOR_REST_TOKEN is set as a secret:
+# wrangler secret put UPSTASH_VECTOR_REST_TOKEN

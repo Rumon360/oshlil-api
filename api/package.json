@@ -1,0 +1,28 @@
+{
+  "name": "oshlil-api",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@langchain/core": "^1.1.39",
+    "@langchain/textsplitters": "^1.0.1",
+    "@upstash/vector": "^1.2.3",
+    "hono": "^4.12.12",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.4.1",
+    "tsx": "^4.21.0",
+    "wrangler": "^4.81.1"
+  }
+}

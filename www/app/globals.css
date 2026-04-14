@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Custom easing curves (Emil rules) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Shadow tokens */
+  --shadow-card: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.04) 0px 1px 2px, rgba(0, 0, 0, 0.04) 0px 2px 4px;
+  --shadow-button-white: rgba(0, 0, 0, 0.4) 0px 0px 1px,
+    rgba(0, 0, 0, 0.04) 0px 4px 4px;
+  --shadow-warm: rgba(78, 50, 23, 0.04) 0px 6px 16px;
+  --shadow-inset: rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Pill button base */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full font-body text-[15px] font-medium leading-[1.47] transition-transform duration-[160ms];
+    transition-timing-function: var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-black {
+    @apply btn bg-black text-white px-[14px] py-[8px];
+  }
+
+  .btn-white {
+    @apply btn bg-white text-black px-[14px] py-[8px];
+    box-shadow: var(--shadow-button-white);
+  }
+
+  .btn-warm {
+    @apply btn text-black px-5 py-3;
+    background: rgba(245, 242, 239, 0.8);
+    border-radius: 30px;
+    box-shadow: var(--shadow-warm);
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-[20px];
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Code block base */
+  .code-surface {
+    @apply bg-white rounded-[16px] font-mono text-[13px] leading-[1.85];
+    box-shadow: var(--shadow-card), var(--shadow-inset);
+  }
+}
+
+/* Score bar animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f5f5f5 25%, #ebebeb 50%, #f5f5f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Stagger fade-up for How It Works cards */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+}
+
+.fade-up.animate {
+  animation: fadeUp 300ms var(--ease-out) forwards;
+}
+
+/* sugar-high syntax tokens */
+.sh-highlight .sh-keyword    { color: #8b5cf6; }
+.sh-highlight .sh-string     { color: #16a34a; }
+.sh-highlight .sh-comment    { color: #9ca3af; font-style: italic; }
+.sh-highlight .sh-jsxliterals { color: #0369a1; }
+.sh-highlight .sh-identifier { color: #000000; }
+.sh-highlight .sh-sign       { color: #6b7280; }
+.sh-highlight .sh-property   { color: #0369a1; }
+.sh-highlight .sh-entity     { color: #b45309; }
+.sh-highlight .sh-class      { color: #b45309; }
+.sh-highlight .sh-space      { color: inherit; }
+
+/* prefers-reduced-motion: keep opacity, remove transform */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up.animate {
+    animation: none;
+    opacity: 1;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}
